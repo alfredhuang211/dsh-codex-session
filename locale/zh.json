@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Codex 会话",
+    "description": "新建会话时可以选择「DSH 默认」或「Codex」。Codex 会话仍由 DSH 负责会话日志、工具循环、审批和界面，只有模型请求交给本机已登录的 Codex App Server。需要本机安装并登录 codex CLI。"
+  }
+}

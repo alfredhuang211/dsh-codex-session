@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Codex sessions",
+    "description": "Create a DSH-default session or a Codex session from the new-session dialog. A Codex session keeps the DSH agent loop, tools, approvals and interface; only the model requests are served by the locally authenticated Codex App Server. Requires the codex CLI to be installed and signed in on this machine."
+  }
+}

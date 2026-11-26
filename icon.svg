@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Codex session: a conversation window routed to a separate model gateway</title>
+
+  <!-- conversation window -->
+  <rect x="6" y="12" width="34" height="28" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="2.4"/>
+  <rect x="12" y="19" width="22" height="4" rx="2" fill="currentColor" fill-opacity="0.55"/>
+  <rect x="12" y="27" width="15" height="4" rx="2" fill="currentColor" fill-opacity="0.32"/>
+
+  <!-- route to the gateway -->
+  <path d="M40 26 H45" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M42.5 22.5 L46.5 26 L42.5 29.5" fill="none" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- gateway block -->
+  <rect x="46" y="15" width="12" height="22" rx="3" fill="currentColor" fill-opacity="0.18"/>
+  <circle cx="52" cy="21" r="2" fill="currentColor" fill-opacity="0.6"/>
+  <circle cx="52" cy="28" r="2" fill="currentColor" fill-opacity="0.42"/>
+  <circle cx="52" cy="35" r="2" fill="currentColor" fill-opacity="0.62"/>
+
+  <!-- base line: the session log stays with DSH -->
+  <path d="M10 48 H54" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="18" y="52" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.25"/>
+</svg>

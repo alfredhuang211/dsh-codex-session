@@ -18,7 +18,12 @@ function loadClientBundle() {
   new Function('window', source)(fakeWindow);
   assert.equal(captured.length, 1, 'the bundle must register exactly one module');
   const entry = captured[0];
-  assert.equal(entry.id, 'dsh-codex-session', 'the module id must equal the package name');
+  // Read the expected id from the manifest instead of hardcoding it: the module id
+  // must equal the package name, and a scoped name would otherwise drift silently.
+  const expectedId = JSON.parse(
+    readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+  ).name;
+  assert.equal(entry.id, expectedId, 'the module id must equal the package name');
 
   const react = {
     createElement: (type, props, ...children) => ({

@@ -1,6 +1,7 @@
 {
-  "name": "dsh-codex-session",
+  "name": "@alfredhuang211/dsh-codex-session",
   "version": "0.1.0",
+  "packageManager": "npm@>=10",
   "description": "DSH desktop plugin: choose a DSH-default or Codex session when creating a session. Codex sessions keep the DSH agent loop, tools and UI, but are served by the locally authenticated Codex App Server.",
   "type": "module",
   "main": "lib/index.js",
@@ -11,7 +12,9 @@
     "./client": {
       "default": "./lib/client.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -31,25 +34,16 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.0-rc.2"
+    "dsh": ">=0.2.0-rc.1 <0.3.0 || >=0.2.3-alpha.2 <0.3.0"
   },
   "files": [
     "LICENSE",
-    "PUBLISHING.md",
     "README.md",
     "SPEC-provider.md",
     "cordis.patch.yml",
-    "lib/client.js",
-    "lib/index.js",
-    "lib/provider.js",
-    "scripts/bypass-check.mjs",
-    "scripts/live-check.mjs",
-    "scripts/models-check.mjs",
-    "scripts/preset-probe/cordis.patch.yml",
-    "scripts/preset-probe/lib/index.js",
-    "scripts/preset-probe/package.json",
-    "scripts/verify-install-from-git.sh",
-    "scripts/verify-preset-pin.sh"
+    "lib",
+    "locale",
+    "icon.svg"
   ],
   "keywords": [
     "deepseek",
@@ -79,5 +73,6 @@
     "verify-preset-pin": "./scripts/verify-preset-pin.sh",
     "models-check": "node scripts/models-check.mjs",
     "verify-install": "./scripts/verify-install-from-git.sh"
-  }
+  },
+  "icon": "./icon.svg"
 }

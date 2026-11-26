@@ -19,7 +19,7 @@
 # cost of re-syncing when the shipped list changes.
 - insert:
     - id: codex-session
-      name: dsh-codex-session
+      name: '@alfredhuang211/dsh-codex-session'
       config:
         preset: codex
         provider: codex-local

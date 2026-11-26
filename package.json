@@ -1,6 +1,6 @@
 {
   "name": "@alfredhuang211/dsh-codex-session",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packageManager": "npm@>=10",
   "description": "DSH desktop plugin: choose a DSH-default or Codex session when creating a session. Codex sessions keep the DSH agent loop, tools and UI, but are served by the locally authenticated Codex App Server.",
   "type": "module",

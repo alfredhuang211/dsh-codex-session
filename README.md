@@ -41,11 +41,14 @@ error: profile "desktop" is managed exclusively by the Electron application
 ### 安装命令
 
 ```sh
-# 推荐：锁定版本，上游后续改动不会影响你
-dsh plugin --profile desktop add git+https://github.com/alfredhuang211/dsh-codex-session.git#v0.1.0
+# 推荐：从 npm 装预构建产物
+dsh plugin --profile desktop add @alfredhuang211/dsh-codex-session
 
-# 跟随 main 的最新提交
-dsh plugin --profile desktop add git+https://github.com/alfredhuang211/dsh-codex-session.git
+# 锁定某个版本
+dsh plugin --profile desktop add @alfredhuang211/dsh-codex-session@0.1.1
+
+# 从 Git 装（需要仓库里提交了构建产物）
+dsh plugin --profile desktop add git+https://github.com/alfredhuang211/dsh-codex-session.git#v0.1.1
 ```
 
 装完**重启 DSH 桌面 App**（Host 半的 bundle patch 在启动时读取）。然后新建会话，输入框上方会出现

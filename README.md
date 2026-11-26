@@ -99,7 +99,7 @@ minimumReleaseAgeExclude:
 `--config.minimumReleaseAge=0`，传 flag 绕不过去；而 App 托盘终端里的 `pnpm` shim 自带该 flag，
 所以只有 `dsh plugin` / 插件安装窗口这条路径会撞上这道闸。
 
-发布流程、版本升级与发布者注意事项见 **[PUBLISHING.md](PUBLISHING.md)**。
+发布流程、版本升级与发布者注意事项见 **[DEVELOPMENT.md](DEVELOPMENT.md)**。
 
 ## 组成
 

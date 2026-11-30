@@ -11,8 +11,10 @@ Codex 请求调用工具时，插件把它转成真正的 DSH `tool-call`，由 
 
 ## 安装
 
-**前提**：目标设备已装 DSH 桌面版（≥ 0.2.0-rc.2），且 `codex` CLI 可用并已登录（`codex` 在 `PATH`
-上，或 `~/.codex` 已完成登录）。插件本身**零依赖**，安装时无需再拉取任何 npm 包。
+**前提**：目标设备已装 DSH 桌面版 **≥ 0.2.2-alpha.2**（该版本起 `list_agents` 并入
+`@deepseek-ai/dsh-tool-subagent-control` 主插件，`./list-agents` 子路径已删除；更早的
+0.2.0/0.2.1 需要另外一行，见下方「版本兼容」），且 `codex` CLI 可用并已登录（`codex` 在
+`PATH` 上，或 `~/.codex` 已完成登录）。插件本身**零依赖**，安装时无需再拉取任何 npm 包。
 
 ### 在哪里执行
 
@@ -104,6 +106,19 @@ minimumReleaseAgeExclude:
 
 发布流程、版本升级与发布者注意事项见 **[DEVELOPMENT.md](DEVELOPMENT.md)**。
 
+### 版本兼容
+
+| DSH 版本 | 需要改什么 |
+|---|---|
+| `>= 0.2.2-alpha.2` | 无需改动（本插件当前声明的 `engines.dsh`） |
+| `0.2.1-rc.x` | 在 `preset-codex` 的 `delegation` 组里补回一行 `- id: tool-subagent-list-agents` / `name: @deepseek-ai/dsh-tool-subagent-control/list-agents`（该版本还没有把 `list_agents` 并入主插件） |
+| `0.2.0-rc.x` | 同上，且 `modelSelection: true`/`modelDiscovery: true` 要退回 `modelSelectionSettings: true` |
+| `< 0.2.0-rc.1` | 不支持 |
+
+设置页用的是 `settings.section`（自 0.2.0-rc.2 起存在，由 `dsh-client-ui-settings-general` 声明）。
+0.2.2-rc.3 删除了 `settings.plugins.tab`，0.2.3-alpha.1 又删除了
+`@deepseek-ai/dsh-client-ui-settings-plugins` 包，所以 v0.1.1 及更早的客户端半在 0.2.3 上会静默失去设置页。
+
 ## 组成
 
 | 层 | 文件 | 内容 |
@@ -111,7 +126,7 @@ minimumReleaseAgeExclude:
 | LLM 提供方 | `lib/provider.js` | `codex-local` 路由：spawn 本机 `codex app-server`，newline-delimited JSON-RPC，事件→`StreamChunk` 映射，`deepseek_harness` 工具桥接，按会话缓存线程 |
 | Host 半 | `lib/index.js` | 注册提供方；监听 `agent/created` / `agent-preset/selected`，把 `codex` 预设的会话钉在 `codex-local` 上，并复原被副作用改写的全局默认模型 |
 | Agent 预设 | `cordis.patch.yml` | 声明 `codex` 预设，因此 DSH 自带的新会话 Agent 预设选择器会多出 **Codex** 一项 |
-| Client 半 | `lib/client.js` | 输入框上方的「会话类型」选择器（`conversation.input.dock`）+ 已开始 Codex 会话的后端标识 + 设置页「Codex 会话」（`settings.plugins.tab`） |
+| Client 半 | `lib/client.js` | 输入框上方的「会话类型」选择器（`conversation.input.dock`）+ 已开始 Codex 会话的后端标识 + 设置页「Codex 会话」（`settings.section`） |
 
 **只用 Node 内置模块。** 这一点是硬约束：在 DSH 桌面 0.2.0-rc.2 上，树外 Host 插件**无法解析
 `@deepseek-ai/*` 包**（profile 的 `node_modules` 里没有它们，DSH 的 peer 回退也不覆盖这条路径；
@@ -221,7 +236,7 @@ npm run verify-install          # 把本仓库当远端装进全新 profile 并�
 | 真实 Codex 三步往返 | `npm run live-check` | 工具调用 → 隐藏随机 token 回传 → 追加式续接复用同一线程，9 项断言全通过；第二步**用真实 DSH tool-result 形状**（`role:'user'` + `tool-result` 块）喂入 |
 | DSH agent loop 端到端 | `dsh --profile <p> --patch <overlay> "<task>"` | 让模型用 bash 工具跑 `echo BRIDGE-$RANDOM-$RANDOM`，模型无法预测输出；DSH 执行后回传，模型逐字复述该随机值 |
 | 桌面同构 profile 启动 | `./verify-codex-session.sh` | 隔离 DSH_HOME 中启动，**所有 entry 无警告激活** |
-| 运行中的桌面 GUI | host/client inspector | `preset-codex` 已生效；`conversation.input.dock` 与 `settings.plugins.tab` 都有 `codex-session` 占用且 active |
+| 运行中的桌面 GUI | host/client inspector | `preset-codex` 已生效；`conversation.input.dock` 与 `settings.section` 都有 `codex-session` 占用且 active |
 
 握手（`initialize` / `thread/start`）与流式阶段每一次 JSON-RPC 请求都有超时，超时即杀掉子进程并以 `TRANSPORT` 报错，不会把一次模型请求永久挂住。
 
@@ -233,6 +248,9 @@ npm run verify-install          # 把本仓库当远端装进全新 profile 并�
 - 图片输入暂不支持：含图片的块会被替换为占位文本（Codex 原生图片通道尚未接通）。
 - `codex` 预设的子插件列表是内置 `standard` 预设的复制。注册表会整体替换预设的子列表，
   所以这是有意为之的副本；DSH 升级后需要重新同步一次。
+  最近一次同步针对 **DSH 0.2.3-alpha.2**（其中 `tool-subagent-control` 之后不再单列
+  `list-agents`，`modelSelectionSettings`/`backgroundMode` 已改为 `modelSelection` +
+  `modelDiscovery`）。
 - 「会话类型」选择器只在**空白会话**上出现（已开始的 Codex 会话只显示后端标识）。
 - 切换走的是 `agentPresets.select`；若会话尚未就绪会显示宿主返回的原因。
 - Codex 自己的沙箱是 `read-only`、审批 `never`：它不能直接改工作区，必须经由 DSH 工具。

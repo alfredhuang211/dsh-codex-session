@@ -113,7 +113,7 @@ test('apply registers the two shipped surfaces and both locale dictionaries', ()
 
   assert.deepEqual(
     registrations.map((registration) => registration.options.name),
-    ['conversation.input.dock', 'settings.plugins.tab'],
+    ['conversation.input.dock', 'settings.section'],
   );
   for (const registration of registrations) {
     assert.equal(registration.options.id, 'codex-session');
@@ -203,7 +203,7 @@ test('the composer control stays inert when the owner locks the session', () => 
 test('the settings page renders before its roster arrives', () => {
   const { module } = loadClientBundle();
   const { registrations } = harness(module);
-  const { options, Component } = registrations.find((r) => r.options.name === 'settings.plugins.tab');
+  const { options, Component } = registrations.find((r) => r.options.name === 'settings.section');
   const tree = Component({ t: (key) => key, ...options.inject() });
   const text = textOf(tree);
   assert.match(text, /intro/);
@@ -215,7 +215,7 @@ test('the settings page renders before its roster arrives', () => {
 test('the settings page can make Codex the new-session default', async () => {
   const { module } = loadClientBundle();
   const { registrations, remoteCalls } = harness(module);
-  const { options, Component } = registrations.find((r) => r.options.name === 'settings.plugins.tab');
+  const { options, Component } = registrations.find((r) => r.options.name === 'settings.section');
   const tree = Component({ t: (key) => key, ...options.inject() });
   const button = pressables(tree).find((node) => textOf(node) === 'makeDefault');
   assert.ok(button, 'the default action must be pressable');

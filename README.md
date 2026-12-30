@@ -11,10 +11,11 @@ Codex 请求调用工具时，插件把它转成真正的 DSH `tool-call`，由 
 
 ## 安装
 
-**前提**：目标设备已装 DSH 桌面版 **≥ 0.2.2-alpha.2**（该版本起 `list_agents` 并入
-`@deepseek-ai/dsh-tool-subagent-control` 主插件，`./list-agents` 子路径已删除；更早的
-0.2.0/0.2.1 需要另外一行，见下方「版本兼容」），且 `codex` CLI 可用并已登录（`codex` 在
-`PATH` 上，或 `~/.codex` 已完成登录）。插件本身**零依赖**，安装时无需再拉取任何 npm 包。
+**前提**：目标设备已装 DSH 桌面版 **≥ 0.4.0-rc.2**（该版本已验证；`preset-codex` 的子插件
+列表按此版本的 `standard` 预设同步。DSH 0.3.0-rc.4 起移除了 workflow 与 Ralph 工具，
+0.2.2-alpha.2 起 `list_agents` 并入主插件，旧版本需要手工改编排列表，见下方「版本兼容」），
+且 `codex` CLI 可用并已登录（`codex` 在 `PATH` 上，或 `~/.codex` 已完成登录）。插件本身
+**零依赖**，安装时无需再拉取任何 npm 包。
 
 ### 在哪里执行
 
@@ -110,14 +111,13 @@ minimumReleaseAgeExclude:
 
 | DSH 版本 | 需要改什么 |
 |---|---|
-| `>= 0.2.2-alpha.2` | 无需改动（本插件当前声明的 `engines.dsh`） |
-| `0.2.1-rc.x` | 在 `preset-codex` 的 `delegation` 组里补回一行 `- id: tool-subagent-list-agents` / `name: @deepseek-ai/dsh-tool-subagent-control/list-agents`（该版本还没有把 `list_agents` 并入主插件） |
-| `0.2.0-rc.x` | 同上，且 `modelSelection: true`/`modelDiscovery: true` 要退回 `modelSelectionSettings: true` |
-| `< 0.2.0-rc.1` | 不支持 |
+| `>= 0.4.0-rc.2` | 无需改动（本插件当前声明的 `engines.dsh`，也是唯一验证过的下限；无上限不代表未来版本已验证） |
+| `0.2.2-alpha.2` … `0.3.0-rc.3` | 不支持：预设按 0.4.0 的 `standard` 同步，含该范围没有的 `progress-updates`/`tool-document` 等行 |
+| `< 0.2.2-alpha.2` | 不支持 |
 
-设置页用的是 `settings.section`（自 0.2.0-rc.2 起存在，由 `dsh-client-ui-settings-general` 声明）。
-0.2.2-rc.3 删除了 `settings.plugins.tab`，0.2.3-alpha.1 又删除了
-`@deepseek-ai/dsh-client-ui-settings-plugins` 包，所以 v0.1.1 及更早的客户端半在 0.2.3 上会静默失去设置页。
+设置页用的是 `settings.section`（由 `dsh-client-ui-settings-general` 声明）。0.4.0-rc.2 仍提供它；
+0.2.2-rc.3 删除的 `settings.plugins.tab` 与 0.2.3-alpha.1 删除的
+`@deepseek-ai/dsh-client-ui-settings-plugins` 已在 0.1.2 中迁移。
 
 ## 组成
 
@@ -248,9 +248,10 @@ npm run verify-install          # 把本仓库当远端装进全新 profile 并�
 - 图片输入暂不支持：含图片的块会被替换为占位文本（Codex 原生图片通道尚未接通）。
 - `codex` 预设的子插件列表是内置 `standard` 预设的复制。注册表会整体替换预设的子列表，
   所以这是有意为之的副本；DSH 升级后需要重新同步一次。
-  最近一次同步针对 **DSH 0.2.3-alpha.2**（其中 `tool-subagent-control` 之后不再单列
-  `list-agents`，`modelSelectionSettings`/`backgroundMode` 已改为 `modelSelection` +
-  `modelDiscovery`）。
+  最近一次同步针对 **DSH 0.4.0-rc.2**：删除了 DSH 0.3.0-rc.4 已移除的 `workflow-ptc`、
+  `tool-workflow`、`tool-ralph` 三行及 `workflowEngine` isolate；补齐了 `progress-updates`、
+  `time-context`、`tool-schedule`、`tool-cordis`、`tool-document`、`tool-plugin-market` 与
+  `skill-filesystem.customSkillDirs`，并把 `tool-subagent-control` 设为 `interrupt: false`。
 - 「会话类型」选择器只在**空白会话**上出现（已开始的 Codex 会话只显示后端标识）。
 - 切换走的是 `agentPresets.select`；若会话尚未就绪会显示宿主返回的原因。
 - Codex 自己的沙箱是 `read-only`、审批 `never`：它不能直接改工作区，必须经由 DSH 工具。

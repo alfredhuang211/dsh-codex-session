@@ -121,10 +121,12 @@ not.**
 
 ## 4. Versioning and `engines.dsh`
 
-This package declares the single lower bound `>=0.2.2-alpha.2`, without an
+This package declares the single lower bound `>=0.4.0-rc.2`, without an
 upper bound. DSH checks the range with `includePrerelease`, while default
 node-semver matching can reject prereleases from a different version tuple.
 The absence of an upper bound does not mean future DSH versions have been tested.
+Raise the lower bound only after verifying the synced `preset-codex` child list
+against the target shipped `standard` preset.
 
 ---
 
